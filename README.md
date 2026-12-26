@@ -6,7 +6,7 @@
 - Validate board.json title, question, notes, visual and outro pages.
 - Validate image_mode (automatic/upload/mixed), asset manifest paths and upload-only image requirements.
 - Render 1280x720 whiteboard slides on CPU using Pillow and encode/mux MP4 with FFmpeg.
-- Render Hindi/English text with a bundled Mukta font fallback.
+- Render Hindi/English text using an available system font (Mukta is included in the downloadable source bundle).
 - Basic visual cards for chart, tree, cycle, icons, map placeholder and number; local image page support.
 - Basic MP4 QA with ffprobe.
 
