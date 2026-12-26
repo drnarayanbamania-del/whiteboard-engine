@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "image_mode": "automatic",
+  "image_assets": [],
+  "style": {"theme": "white", "exam": "Demo Quiz", "subject": "General Knowledge", "progress": true},
+  "pages": [
+    {"type": "title", "start": 0, "lines": [{"text": "Whiteboard Quiz Video", "size": "xl"}, {"text": "PRO Edition — Demo", "size": "md"}]},
+    {"type": "question", "start": 4, "number": 1, "total": 1, "question": {"text": "भारत की राजधानी क्या है?"}, "options": [{"label": "A", "text": "मुंबई"}, {"label": "B", "text": "नई दिल्ली"}, {"label": "C", "text": "जयपुर"}, {"label": "D", "text": "भोपाल"}], "answer": {"label": "B"}},
+    {"type": "visual", "start": 12, "heading": "एक महत्वपूर्ण संख्या", "visual": {"kind": "number", "value": 28, "text": "राज्य — भारत"}},
+    {"type": "outro", "start": 18, "lines": [{"text": "धन्यवाद!", "size": "xl"}]}
+  ]
+}
