@@ -1,53 +1,23 @@
 # WHITEBOARD QUIZ VIDEO — PRO EDITION
 
-**Release status: CPU rendering MVP + Phase 2A transcription handoff + Phase 2B offline TTS.** Not yet the complete original agent.
+The repository contains the CPU rendering MVP, timestamped transcription handoff, optional offline Mithi Tiny TTS, and a Windows desktop launcher.
 
-## Working now
-- Validate board.json title, question, notes, visual and outro pages.
-- Validate image_mode (automatic/upload/mixed), asset manifest paths and upload-only image requirements.
-- Render 1280x720 whiteboard slides on CPU using Pillow and encode/mux MP4 with FFmpeg.
-- Render Hindi/English text using an available system font (Mukta is included in the downloadable source bundle).
-- Basic visual cards for chart, tree, cycle, icons, map placeholder and number; local image page support.
-- Basic MP4 QA with ffprobe.
-- Optional faster-whisper transcription to timestamped JSON, TXT and SRT.
-- Generate an editable notes-page board draft from transcript segments.
-- Optional offline CPU text-to-speech with Mithi Tiny (Satvik male + Charvi female).
+## Windows desktop launcher
+A single-window Tkinter GUI is provided in `app.py`. It offers buttons for dependency installation, transcription, editable board-draft creation, board validation, both Mithi Tiny voices, MP4 rendering and basic QA.
 
-## Phase 2A — transcription
-The base renderer remains lightweight. Install the optional transcription dependency and run:
+### Build a Windows EXE
+The GitHub Actions workflow `.github/workflows/build-windows.yml` builds a one-file Windows GUI executable and packages it with the Python engine scripts. Open the repository's **Actions** tab, select **Build Windows desktop launcher**, and download the `WhiteboardQuizVideo-Windows` artifact after a successful run. The workflow also runs on relevant pushes.
 
-```bash
-python -m pip install -r requirements.txt
-python -m pip install -r requirements-transcription.txt
-python scripts/transcribe.py recording.mp3 --output-dir work/transcript --model tiny --language hi
-python scripts/transcript_to_board.py work/transcript/transcript.json --output work/board.draft.json
-```
+**Important runtime requirements:** this is a desktop launcher, not a fully self-contained engine. The target Windows PC needs Python 3.11+ (the GUI invokes the Python launcher for engine scripts) and FFmpeg/ffprobe on PATH. The app asks before installing optional transcription/TTS dependencies. The Mithi Tiny model downloads once; subsequent synthesis is local CPU. The ZIP includes the launcher and scripts folder; keep them together.
 
-## Phase 2B — offline TTS
-Install optional dependencies and synthesize both voices:
+## Current engine capabilities
+- Validate existing MVP `board.json` pages and assets.
+- Render slide-based 1280×720 whiteboard MP4 using Pillow + FFmpeg.
+- Optional faster-whisper transcription to JSON/TXT/SRT.
+- Editable notes-page board draft from timestamped transcript.
+- Optional offline CPU TTS with Mithi Tiny (Satvik male + Charvi female).
 
-```bash
-python -m pip install -r requirements-tts.txt
-python scripts/tts.py --board demo --lang hi --voice both --threads 2
-```
+## Not production-complete yet
+The original supplied skill brief describes substantially more than this repository currently implements. Advanced animated India/state maps and geographic data, pen/handwriting/duster animation, speech-timed item drawing, image generation and image callouts, official answer-key research, complete SEO/chapter pack, thumbnail generation and designed PDF notes are not yet implemented. The current renderer is a slide-based MVP with a map placeholder. Do not treat this as a finished one-click voice-to-video product.
 
-This creates `demo/out/voice_satvik.wav` and `demo/out/voice_charvi.wav`. Set `"audio": "out/voice_satvik.wav"` (or Charvi) in that project's board.json, then use the normal validation and render flow. The first run downloads Mithi Tiny once; after setup, synthesis runs locally on CPU. See [docs/TTS_OFFLINE.md](docs/TTS_OFFLINE.md).
-
-## Limitations
-TTS unit tests are included but have not yet been executed in this environment. Model inference also has not been run here; Mithi Tiny weights and the optional Python stack must be installed separately. The model weights are small, but PyTorch and its dependencies require substantially more disk/RAM. Tiny is a CPU-friendly starting point, not a guarantee of perfect Hindi/English pronunciation.
-
-Automatic mode does not generate images. Mixed mode does not generate missing assets. Maps are placeholders, not geographically accurate maps. There is no official answer-key research, quiz-answer verification, real animated map renderer, handwriting/duster animation, AI image provider adapter, thumbnail/SEO/PDF generation yet. Do not treat this as production-complete.
-
-## Renderer setup
-Python 3.10+, Pillow, FFmpeg and ffprobe on PATH.
-
-```bash
-python -m pip install -r requirements.txt
-mkdir -p demo
-cp examples/board.json demo/board.json
-python scripts/check_board.py demo
-python scripts/render.py demo
-python scripts/qa_check.py demo/out/final.mp4
-```
-
-See board.md, docs/TRANSCRIPTION_PIPELINE.md and docs/TTS_OFFLINE.md for details.
+See `PRO_RUNTIME_STATUS.md`, `docs/TRANSCRIPTION_PIPELINE.md` and `docs/TTS_OFFLINE.md`.
