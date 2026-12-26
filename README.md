@@ -1,6 +1,6 @@
 # WHITEBOARD QUIZ VIDEO — PRO EDITION
 
-**Release status: runnable CPU MVP.** This is a working starter renderer and board validator, not yet the complete original agent.
+**Release status: CPU rendering MVP + Phase 2A timestamped transcription handoff.** Not yet the complete original agent.
 
 ## Working now
 - Validate board.json title, question, notes, visual and outro pages.
@@ -9,24 +9,36 @@
 - Render Hindi/English text using an available system font (Mukta is included in the downloadable source bundle).
 - Basic visual cards for chart, tree, cycle, icons, map placeholder and number; local image page support.
 - Basic MP4 QA with ffprobe.
+- Optional faster-whisper transcription to timestamped JSON, TXT and SRT.
+- Generate an editable notes-page board draft from transcript segments.
 
-## Not implemented yet
-Automatic transcription/word alignment, official answer-key research, real animated geographic maps, handwriting/duster animation, image generation/provider adapters, full thumbnail/SEO/PDF generation, and Windows benchmark matrix.
+## Phase 2A — transcription
+The base renderer remains lightweight. Install the optional transcription dependency and run:
 
-Important: automatic mode means no upload is required; it does NOT generate images in this MVP. Mixed mode prefers supplied images but does not generate missing assets yet. Maps are placeholders, not geographically accurate maps. Do not treat this as production-complete.
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-transcription.txt
+python scripts/transcribe.py recording.mp3 --output-dir work/transcript --model tiny --language hi
+python scripts/transcript_to_board.py work/transcript/transcript.json --output work/board.draft.json
+```
 
-## Requirements
+Review the draft, copy it into a project as board.json, add the audio file under that project, and set its project-relative path in board.json before rendering. See docs/TRANSCRIPTION_PIPELINE.md.
+
+## Limitations
+Transcription has not yet been verified against a real recording in this environment. First run downloads a Whisper model. Tiny is a CPU-friendly starting point, not a guarantee of perfect Hindi/English transcription.
+
+Automatic mode does not generate images. Mixed mode does not generate missing assets. Maps are placeholders, not geographically accurate maps. There is no official answer-key research, quiz-answer verification, real animated map renderer, handwriting/duster animation, AI image provider adapter, thumbnail/SEO/PDF generation yet. Do not treat this as production-complete.
+
+## Renderer setup
 Python 3.10+, Pillow, FFmpeg and ffprobe on PATH.
 
 ```bash
 python -m pip install -r requirements.txt
-mkdir -p demo/voice
+mkdir -p demo
 cp examples/board.json demo/board.json
 python scripts/check_board.py demo
 python scripts/render.py demo
 python scripts/qa_check.py demo/out/final.mp4
 ```
 
-Add narration at demo/voice/input.mp3 and set "audio": "voice/input.mp3" in board.json to mux it. Remove audio for a silent preview.
-
-See board.md and visuals.md for the full board conventions.
+See board.md and docs/TRANSCRIPTION_PIPELINE.md for details.
