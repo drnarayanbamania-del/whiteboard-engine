@@ -1,35 +1,32 @@
-# Whiteboard Quiz Video — PRO Edition
+# WHITEBOARD QUIZ VIDEO — PRO EDITION
 
-**Status: Documentation/specification starter — not yet an executable video engine.**
+**Release status: runnable CPU MVP.** This is a working starter renderer and board validator, not yet the complete original agent.
 
-This repository is being initialized with the PRO workflow and implementation scope. The current PRO package defines the intended agent behavior, board schema guidance, visual types, setup guidance, image sourcing modes, and quality requirements.
+## Working now
+- Validate board.json title, question, notes, visual and outro pages.
+- Validate image_mode (automatic/upload/mixed), asset manifest paths and upload-only image requirements.
+- Render 1280x720 whiteboard slides on CPU using Pillow and encode/mux MP4 with FFmpeg.
+- Render Hindi/English text with a bundled Mukta font fallback.
+- Basic visual cards for chart, tree, cycle, icons, map placeholder and number; local image page support.
+- Basic MP4 QA with ffprobe.
 
-## Intended workflow
+## Not implemented yet
+Automatic transcription/word alignment, official answer-key research, real animated geographic maps, handwriting/duster animation, image generation/provider adapters, full thumbnail/SEO/PDF generation, and Windows benchmark matrix.
 
-1. Ingest a voice recording and transcribe it.
-2. Create a timestamped whiteboard plan.
-3. Verify quiz answers against an authoritative source.
-4. Render the whiteboard video and run quality checks.
-5. Prepare a thumbnail, YouTube SEO metadata, and PDF notes.
+Important: automatic mode means no upload is required; it does NOT generate images in this MVP. Mixed mode prefers supplied images but does not generate missing assets yet. Maps are placeholders, not geographically accurate maps. Do not treat this as production-complete.
 
-## Image sourcing modes
+## Requirements
+Python 3.10+, Pillow, FFmpeg and ffprobe on PATH.
 
-- **Automatic:** source or generate visuals according to the task.
-- **Upload:** use user-provided visual assets.
-- **Mixed:** combine uploaded assets with automatically sourced visuals.
+```bash
+python -m pip install -r requirements.txt
+mkdir -p demo/voice
+cp examples/board.json demo/board.json
+python scripts/check_board.py demo
+python scripts/render.py demo
+python scripts/qa_check.py demo/out/final.mp4
+```
 
-Generated images must not contain embedded text; labels and callouts are overlaid separately. Map visuals must use bundled geographic data rather than AI-generated map imagery.
+Add narration at demo/voice/input.mp3 and set "audio": "voice/input.mp3" in board.json to mux it. Remove audio for a silent preview.
 
-## Scope and limitations
-
-The PRO specification preserves the existing planned page types and workflow. However, this repository was empty when inspected. No executable source code, renderer, transcription scripts, or test suite were present to upgrade. This initial commit therefore establishes documentation only; it does not claim that rendering or end-to-end automation is implemented.
-
-An optional upstream renderer reference is documented in the PRO upgrade notes. It is an image-animation renderer, not a complete replacement for this agent.
-
-## Next implementation milestone
-
-Add and test the executable modules for transcription, board validation, visual generation/sourcing, rendering, QA, thumbnail/SEO generation, and PDF notes. Keep the existing board format and user-facing workflow backward-compatible.
-
-## License
-
-Review and add the appropriate project license before distributing executable code or vendored third-party components.
+See board.md and visuals.md for the full board conventions.
