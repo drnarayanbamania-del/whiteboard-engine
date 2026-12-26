@@ -19,14 +19,14 @@ def main():
     for seg in segments:
         if bucket_start is None: bucket_start=float(seg["start"])
         if bucket and float(seg["start"])-bucket_start>=limit:
-            pages.append({"type":"notes","start":round(bucket_start,3),"heading":"Transcript notes","notes":[{"text":x["text"]} for x in bucket]})
+            pages.append({"type":"notes","start":round(max(2.5,bucket_start),3),"heading":"Transcript notes","notes":[{"text":x["text"]} for x in bucket]})
             bucket=[]; bucket_start=float(seg["start"])
         bucket.append(seg)
     if bucket:
-        pages.append({"type":"notes","start":round(bucket_start,3),"heading":"Transcript notes","notes":[{"text":x["text"]} for x in bucket]})
+        pages.append({"type":"notes","start":round(max(2.5,bucket_start),3),"heading":"Transcript notes","notes":[{"text":x["text"]} for x in bucket]})
     last=max(float(segments[-1]["end"]),float(pages[-1]["start"])+2)
     pages.append({"type":"outro","start":round(last,3),"lines":[{"text":"धन्यवाद!","size":"xl"}]})
-    board={"fps":30,"image_mode":"automatic","audio":data.get("source"),"transcript":"transcript.json","transcript_language":data.get("language"),"style":{"theme":"white","progress":True},"pages":pages,"_draft":True,"_note":"Auto-generated from transcript. Edit and verify all pages before rendering; this is not a verified quiz/answer key."}
+    board={"fps":30,"image_mode":"automatic","transcript":"transcript.json","transcript_language":data.get("language"),"style":{"theme":"white","progress":True},"pages":pages,"_draft":True,"_note":"Auto-generated from transcript. Edit and verify all pages before rendering; this is not a verified quiz/answer key."}
     target=Path(args.output); target.write_text(json.dumps(board,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f'BOARD_DRAFT_OK: {target.resolve()} ({len(pages)} pages); review before use')
     return 0
